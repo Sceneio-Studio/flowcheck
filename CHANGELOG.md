@@ -9,12 +9,13 @@
 - Replaced the stale journey editor template (`Welcome` heading assertion on `example.com`) with a minimal `goto` + `screenshot` template.
 - Bound the Vite dev server to `127.0.0.1` by default instead of `0.0.0.0` (the `vite preview` script still binds `0.0.0.0`).
 - Constrained TypeScript `typeRoots` to the repository so a clone nested inside another Node workspace with a different `@types/node` no longer fails to build.
-- Updated CI workflows to `actions/checkout@v7`, `actions/setup-node@v7`, and `pnpm/action-setup@v6` to clear the Node.js 20 action runtime deprecation warning (hosted CI re-run pending publication).
+- Updated CI workflows to `actions/checkout@v7`, `actions/setup-node@v7`, and `pnpm/action-setup@v6` to clear the Node.js 20 action runtime deprecation warning (hosted CI passed in run 52106616429).
 - Added genuine application screenshots in `docs/screenshots/` and rewrote the README with screenshots, corrected installation and environment steps, configuration, first website scan tutorial, first browser journey tutorial, CLI and API examples, beta testing links, and security limitations.
 - Added `docs/BETA_TESTING.md`, `docs/INSTALL_CHECKLIST.md`, `docs/KNOWN_LIMITATIONS.md`, `docs/PROVENANCE.md`, `docs/DEPENDENCY_LICENSES.md`, and `.github/ISSUE_TEMPLATE/beta_feedback.yml`; added an authorization/privacy confirmation to the bug report form.
 - Updated `docs/DEVELOPMENT.md`, `docs/SELF_HOSTING.md`, `docs/API.md`, `docs/SECURITY.md`, `deploy/docker/README.md`, `PROJECT_STATUS.md`, and `RELEASE_REPORT.md` for the fresh-install results, dedicated-Redis test requirement, reviewed provenance evidence, and current limitations.
-- Reviewed Dependabot PR #1 (vitest 4.1.11): locally passed unit, security, integration (default and real services), typecheck, lint, format, build, and E2E on current `main`; PR branch needs rebase and hosted CI before merge.
-- Fresh-install verification on macOS arm64 (Node.js 26.15.0, pnpm 10.34.10, PostgreSQL 17.11, Redis 8.8.6): migrations applied twice, health endpoints passed, HTTP/SSL/SEO/link/Lighthouse checks passed on Sceneio Studio's own site, five-step journey passed with PNG screenshot and trace ZIP, reports/share link and CLI passed. Hosted CI and Docker runtime were not re-run for the adoption changes; no Docker daemon was available locally.
+- Dependabot PR #1 (vitest 4.1.11) was closed because `@vitest/mocker` 4.1.11 is still affected by GHSA-qxg6-89mg-rqv8; replacement branch `deps/vitest-4.1.12` (vitest 4.1.12) passed local checks and hosted CI run 52107284233 and awaits a merge decision.
+- Confirmed on hosted CI run 52106616429 for `main` (`a6255cf`): unit 8/8, security 19/19, real PostgreSQL/Redis integration 37/37, Playwright E2E, and the disposable Docker build/start/health/smoke job all passed after the onboarding changes.
+- Fresh-install verification on macOS arm64 (Node.js 26.15.0, pnpm 10.34.10, PostgreSQL 17.11, Redis 8.8.6): migrations applied twice, health endpoints passed, HTTP/SSL/SEO/link/Lighthouse checks passed on Sceneio Studio's own site, five-step journey passed with PNG screenshot and trace ZIP, reports/share link and CLI passed. Hosted CI and Docker runtime were not run locally (no Docker daemon); both passed on hosted CI after push.
 
 ### Security and authorization
 

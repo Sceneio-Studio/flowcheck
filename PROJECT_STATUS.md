@@ -23,7 +23,7 @@
 | Secret scanning | GitHub secret scanning, push protection, Dependabot alerts, and private vulnerability reporting are enabled. |
 | Local Docker (this machine) | **NOT AVAILABLE:** no Docker daemon installed; local container runtime could not be retested in the adoption pass. |
 | Hosted deployment | **NOT PERFORMED** (no production or public demo deployment) |
-| Hosted CI for post-release adoption changes | **PENDING** — the adoption changes are committed locally and not yet pushed. Hosted CI must confirm them after publication. |
+| Hosted CI for post-release adoption changes | **PASSED** — run [52106616429](https://github.com/Sceneio-Studio/flowcheck/actions/runs/52106616429) (`main`, `a6255cf`) passed `test` and `docker` jobs: build, typecheck, lint, format, unit 8/8, security 19/19, real PostgreSQL 17/Redis 8 integration 37/37, E2E, Compose config, and disposable Docker build/start/health/smoke. |
 
 ## Revision provenance
 
@@ -91,9 +91,10 @@ A clean clone of the public repository was installed and operated from source wi
 
 ## Dependabot and action housekeeping
 
-- **Open PR #1:** `chore(deps-dev): bump vitest from 3.2.7 to 4.1.11` (branch `dependabot/npm_and_yarn/vitest-4.1.11`, based on old commit `b412e86`). Its two existing `test` checks failed because they ran against the old base before the typecheck-order and Redis `tsx` fixes; the `docker` checks passed. The branch is behind `main`.
-- **Local review of PR #1 changes on top of current `main`:** unit 8/8, security 19/19, integration 37/37 (real PostgreSQL 17 and isolated Redis 8), typecheck, lint, format, build, and E2E 1/1 all passed. Recommendation: rebase PR #1 on `main` (for example `@dependabot rebase`) and let hosted CI confirm, then merge. PR was not merged or modified in this pass.
-- **Action runtime deprecation:** CI runs emitted: “Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, pnpm/action-setup@v4.” Fixed in the workflow on `main` with `v7`/`v7`/`v6`; pending hosted CI.
+- **PR #1 (vitest 4.1.11):** Dependabot could not rebase it. `@vitest/mocker` 4.1.11 is still affected by GHSA-qxg6-89mg-rqv8 (fixed in 4.1.12). The PR was closed with an explanatory comment and not merged.
+- **Replacement branch `deps/vitest-4.1.12` (commit `992a4a5`):** bumps `vitest` from `3.2.4` to `4.1.12` on top of `a6255cf`, with a refreshed lockfile. Local checks passed: frozen-lockfile install, build, typecheck, lint, format, unit 8/8, security 19/19, real PostgreSQL/Redis integration 37/37, E2E 1/1, and `pnpm audit --prod` clean. Hosted CI run [52107284233](https://github.com/Sceneio-Studio/flowcheck/actions/runs/52107284233) passed both the `test` and `docker` jobs. Merge decision is open; the branch is not merged.
+- **Dependency audit:** production dependencies have no known vulnerabilities. A full `pnpm audit` (including dev tools) reports one moderate advisory: `esbuild <=0.24.2` (GHSA-67mh-4wv8-2f99) inside `drizzle-kit` via `@esbuild-kit/esm-loader`. It is dev-only, and the fix needs a drizzle-kit release that drops that loader; tracked as a remaining gap.
+- **Action runtime deprecation:** CI runs emitted: “Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, pnpm/action-setup@v4.” Fixed in the workflow on `main` with `v7`/`v7`/`v6`; hosted CI run `52106616429` confirmed the updated actions work.
 
 ## Packaging baseline (from the original publication pass)
 
@@ -118,7 +119,7 @@ The full list is in [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md). Su
 4. **Docker validation scope — LIMITED.** Disposable CI build/start/health/smoke only; no scan or journey inside Compose; no long-running, upgrade, or backup/restore test. No local Docker retest on this machine.
 5. **Provenance discrepancy — UNRESOLVED.** See [`docs/PROVENANCE.md`](docs/PROVENANCE.md).
 6. **UI and trace gaps remain:** execution detail labels screenshots "Failure evidence" for passed runs and shows icon cards instead of inline thumbnails; traces lack DOM snapshots; dashboard journey count shows `—`; large JS chunk advisory.
-7. **Open Dependabot PR #1** — ready to rebase and merge after hosted CI.
-8. **Post-release changes — COMMITTED LOCALLY, NOT YET PUSHED OR HOSTED-TESTED.** Pending maintainer approval.
+7. **Dependency updates:** PR #1 is closed (superseded); branch `deps/vitest-4.1.12` (commit `992a4a5`) passed hosted CI run `52107284233` and awaits a merge decision. A dev-only `esbuild <=0.24.2` advisory via `drizzle-kit` remains in `pnpm audit` (fixed versions unknown at this time).
+8. **Post-release changes on `main`: pushed and hosted-CI verified (`52106616429`).** Still need a release tag or future release; `v0.1.0-rc.1` is unchanged.
 
 **Not production-ready.** See [`RELEASE_REPORT.md`](RELEASE_REPORT.md) for the publication report, [`docs/SELF_HOSTING.md`](docs/SELF_HOSTING.md) for deployment steps, and [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md) for the current gap list.
