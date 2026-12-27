@@ -13,10 +13,10 @@ The development processes use API port `3001`, web port `5173`, and recorder por
 ## Checks
 
 ```bash
+pnpm build
 pnpm typecheck
 pnpm lint
 pnpm format:check
-pnpm build
 pnpm test:unit
 pnpm test:security
 pnpm test:integration

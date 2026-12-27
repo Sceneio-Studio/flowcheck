@@ -29,10 +29,10 @@ For the recorder proxy, set `WORKER_INTERNAL_URL` on the API and the same high-e
 ## Verification
 
 ```bash
+pnpm build
 pnpm typecheck
 pnpm lint
 pnpm format:check
-pnpm build
 pnpm test:unit
 pnpm test:security
 pnpm test:integration

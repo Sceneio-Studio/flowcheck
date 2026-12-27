@@ -45,10 +45,12 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Install Chromium for browser integration and E2E tests
         run: pnpm --filter @flowcheck/web exec playwright install --with-deps chromium
+      # Workspace packages emit their type declarations during build, so build
+      # must run before typecheck on a fresh checkout.
+      - run: pnpm build
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm format:check
-      - run: pnpm build
       - run: pnpm test:unit
       - run: pnpm test:security
       - name: Run integration tests with real PostgreSQL and Redis
