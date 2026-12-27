@@ -8,7 +8,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": path.resolve(path.dirname(fileURLToPath(import.meta.url)), "./src") } },
   server: {
-    host: "0.0.0.0",
+    host: "127.0.0.1",
     port: 5173,
     allowedHosts: true,
     proxy: {
