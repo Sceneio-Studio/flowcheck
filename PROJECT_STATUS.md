@@ -24,6 +24,7 @@
 | Local Docker (this machine) | **NOT AVAILABLE:** no Docker daemon installed; local container runtime could not be retested in the adoption pass. |
 | Hosted deployment | **NOT PERFORMED** (no production or public demo deployment) |
 | Hosted CI for post-release adoption changes | **PASSED** — run [52106616429](https://github.com/Sceneio-Studio/flowcheck/actions/runs/52106616429) (`main`, `a6255cf`) passed `test` and `docker` jobs: build, typecheck, lint, format, unit 8/8, security 19/19, real PostgreSQL 17/Redis 8 integration 37/37, E2E, Compose config, and disposable Docker build/start/health/smoke. |
+| Hosted CI for `main` (`e010ed1` and `a4ae4d9`) | **PASSED** — run [52108945096](https://github.com/Sceneio-Studio/flowcheck/actions/runs/52108945096) (`e010ed1`, docs commit) and run [52109023245](https://github.com/Sceneio-Studio/flowcheck/actions/runs/52109023245) (`a4ae4d9`, after merging vitest 4.1.12) both passed the `test` and `docker` jobs. |
 
 ## Revision provenance
 
@@ -92,7 +93,7 @@ A clean clone of the public repository was installed and operated from source wi
 ## Dependabot and action housekeeping
 
 - **PR #1 (vitest 4.1.11):** Dependabot could not rebase it. `@vitest/mocker` 4.1.11 is still affected by GHSA-qxg6-89mg-rqv8 (fixed in 4.1.12). The PR was closed with an explanatory comment and not merged.
-- **Replacement branch `deps/vitest-4.1.12` (commit `992a4a5`):** bumps `vitest` from `3.2.4` to `4.1.12` on top of `a6255cf`, with a refreshed lockfile. Local checks passed: frozen-lockfile install, build, typecheck, lint, format, unit 8/8, security 19/19, real PostgreSQL/Redis integration 37/37, E2E 1/1, and `pnpm audit --prod` clean. Hosted CI run [52107284233](https://github.com/Sceneio-Studio/flowcheck/actions/runs/52107284233) passed both the `test` and `docker` jobs. Merge decision is open; the branch is not merged.
+- **Replacement branch `deps/vitest-4.1.12` (commit `992a4a5`, rebased to `a4ae4d9`):** bumps `vitest` from `3.2.4` to `4.1.12` with a refreshed lockfile and changes no other files except `package.json` and `pnpm-lock.yaml`. Local checks passed: frozen-lockfile install, build, typecheck, lint, format, unit 8/8, security 19/19, real PostgreSQL/Redis integration 37/37, E2E 1/1, and `pnpm audit --prod` clean. Hosted CI run [52107284233](https://github.com/Sceneio-Studio/flowcheck/actions/runs/52107284233) passed both jobs. The branch was then rebased onto `e010ed1` and fast-forward merged into `main` (commit `a4ae4d9`) because the ruleset forbids merge commits. Hosted CI run [52109023245](https://github.com/Sceneio-Studio/flowcheck/actions/runs/52109023245) passed on `a4ae4d9`, and the vitest, `@vitest/mocker`, and tinypool Dependabot alerts are now marked fixed.
 - **Dependency audit:** production dependencies have no known vulnerabilities. A full `pnpm audit` (including dev tools) reports one moderate advisory: `esbuild <=0.24.2` (GHSA-67mh-4wv8-2f99) inside `drizzle-kit` via `@esbuild-kit/esm-loader`. It is dev-only, and the fix needs a drizzle-kit release that drops that loader; tracked as a remaining gap.
 - **Action runtime deprecation:** CI runs emitted: “Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, pnpm/action-setup@v4.” Fixed in the workflow on `main` with `v7`/`v7`/`v6`; hosted CI run `52106616429` confirmed the updated actions work.
 
@@ -119,7 +120,7 @@ The full list is in [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md). Su
 4. **Docker validation scope — LIMITED.** Disposable CI build/start/health/smoke only; no scan or journey inside Compose; no long-running, upgrade, or backup/restore test. No local Docker retest on this machine.
 5. **Provenance discrepancy — UNRESOLVED.** See [`docs/PROVENANCE.md`](docs/PROVENANCE.md).
 6. **UI and trace gaps remain:** execution detail labels screenshots "Failure evidence" for passed runs and shows icon cards instead of inline thumbnails; traces lack DOM snapshots; dashboard journey count shows `—`; large JS chunk advisory.
-7. **Dependency updates:** PR #1 is closed (superseded); branch `deps/vitest-4.1.12` (commit `992a4a5`) passed hosted CI run `52107284233` and awaits a merge decision. A dev-only `esbuild <=0.24.2` advisory via `drizzle-kit` remains in `pnpm audit` (fixed versions unknown at this time).
-8. **Post-release changes on `main`: pushed and hosted-CI verified (`52106616429`).** Still need a release tag or future release; `v0.1.0-rc.1` is unchanged.
+7. **Dependency updates:** PR #1 is closed (superseded); the `deps/vitest-4.1.12` change (commit `a4ae4d9`) is merged into `main` and passed hosted CI run `52109023245`. A dev-only `esbuild <=0.24.2` advisory via `drizzle-kit` remains in `pnpm audit` (fixed versions unknown at this time).
+8. **Post-release changes on `main`: pushed and hosted-CI verified (`52106616429`, `52108945096`, `52109023245`).** Still need a release tag or future release; `v0.1.0-rc.1` is unchanged.
 
 **Not production-ready.** See [`RELEASE_REPORT.md`](RELEASE_REPORT.md) for the publication report, [`docs/SELF_HOSTING.md`](docs/SELF_HOSTING.md) for deployment steps, and [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md) for the current gap list.

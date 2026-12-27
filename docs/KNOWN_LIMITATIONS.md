@@ -1,6 +1,6 @@
 # Known limitations
 
-This file describes the repository state on `main` (`a6255cf`) after the post-release adoption and onboarding pass on 2026-12-27. The published [`v0.1.0-rc.1`](https://github.com/Sceneio-Studio/flowcheck/releases/tag/v0.1.0-rc.1) tag is unchanged and does not contain the fixes listed in "Fixed after the release" below.
+This file describes the repository state on `main` after the post-release adoption and onboarding pass on 2026-12-27. The published [`v0.1.0-rc.1`](https://github.com/Sceneio-Studio/flowcheck/releases/tag/v0.1.0-rc.1) tag is unchanged and does not contain the fixes listed in "Fixed after the release" below.
 
 **FlowCheck is not production-ready.** Use it for evaluation, self-hosted trials, and beta testing only.
 
@@ -39,7 +39,7 @@ This file describes the repository state on `main` (`a6255cf`) after the post-re
 - The app reads environment variables directly and does not load `.env` by itself. You must export `.env` before running migrations or `pnpm dev` (`set -a; . ./.env; set +a`).
 - The real PostgreSQL/Redis integration suite needs a **dedicated, disposable** Redis instance. Pointing it at the Redis used by a running dev worker causes job contention and timeouts.
 - CI actions were updated on `main` to `actions/checkout@v7`, `actions/setup-node@v7`, and `pnpm/action-setup@v6` to clear the Node.js 20 runtime deprecation warning. That workflow change was validated locally (YAML, Prettier, action metadata); hosted CI must confirm it after publication.
-- Dependabot PR #1 (Vitest 4.1.11) was closed because `@vitest/mocker` 4.1.11 is still affected by GHSA-qxg6-89mg-rqv8. Replacement branch `deps/vitest-4.1.12` (commit `992a4a5`, vitest 4.1.12) passed hosted CI run 52107284233 and is not merged yet.
+- Dependabot PR #1 (Vitest 4.1.11) was closed because `@vitest/mocker` 4.1.11 is still affected by GHSA-qxg6-89mg-rqv8. The replacement upgrade to vitest 4.1.12 (commit `a4ae4d9`) is merged into `main` and passed hosted CI run 52109023245; the vitest, `@vitest/mocker`, and tinypool Dependabot alerts are now fixed.
 - A full `pnpm audit` (including dev tools) reports one moderate advisory: `esbuild <=0.24.2` (GHSA-67mh-4wv8-2f99) pulled in by `drizzle-kit` via `@esbuild-kit/esm-loader`. Production dependencies (`pnpm audit --prod`) are clean. The fix needs a `drizzle-kit` release that drops the old loader.
 - A Windows setup path is not documented. The source workflow assumes a POSIX shell for exporting `.env`.
 - macOS with Homebrew PostgreSQL 17 may need `LC_ALL=en_US.UTF-8` when starting a fresh local cluster; otherwise PostgreSQL can refuse to start with "postmaster became multithreaded during startup".
