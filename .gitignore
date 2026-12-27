@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Builds
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# Env
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Data / artifacts
+data/
+artifacts/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Test / coverage
+coverage/
+test-results/
+playwright-report/
+
+# OS / editors
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Local databases and disposable backups/artifacts
+*.sqlite
+*.sqlite-journal
+*.db
+*.dump
+*.tar
+*.tar.gz
+*.zip
+*.rdb
+*.aof

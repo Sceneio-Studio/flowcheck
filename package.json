@@ -1,0 +1,52 @@
+{
+  "name": "flowcheck",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "FlowCheck — Know when your website stops working. Before your customers do.",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "pnpm -r --if-present lint",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:security": "vitest run tests/security",
+    "test:e2e": "pnpm --filter @flowcheck/web test:e2e",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,yml,yaml,css}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,yml,yaml,css}\"",
+    "db:generate": "pnpm --filter @flowcheck/database db:generate",
+    "db:migrate": "pnpm --filter @flowcheck/database db:migrate",
+    "dev": "pnpm --parallel --filter @flowcheck/api --filter @flowcheck/web --filter @flowcheck/worker dev"
+  },
+  "devDependencies": {
+    "@flowcheck/browser-engine": "workspace:*",
+    "@flowcheck/check-engine": "workspace:*",
+    "@flowcheck/config": "workspace:*",
+    "@flowcheck/database": "workspace:*",
+    "@flowcheck/notifications": "workspace:*",
+    "@flowcheck/queue": "workspace:*",
+    "@flowcheck/shared": "workspace:*",
+    "@eslint/js": "^9.39.0",
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-socket": "^0.3.5",
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.16.0",
+    "bullmq": "^6.9.3",
+    "ioredis": "^6.2.0",
+    "pg": "^8.23.1",
+    "eslint": "^9.39.0",
+    "prettier": "^3.7.0",
+    "drizzle-orm": "^0.45.4",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.58.0",
+    "vitest": "^3.2.4",
+    "yaml": "^2.9.1"
+  }
+}

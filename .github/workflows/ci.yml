@@ -1,0 +1,93 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: flowcheck
+          POSTGRES_PASSWORD: flowcheck
+          POSTGRES_DB: flowcheck
+        ports:
+          - "5432:5432"
+        options: >-
+          --health-cmd "pg_isready -U flowcheck"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:8
+        ports:
+          - "6379:6379"
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install Chromium for browser integration and E2E tests
+        run: pnpm --filter @flowcheck/web exec playwright install --with-deps chromium
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm format:check
+      - run: pnpm build
+      - run: pnpm test:unit
+      - run: pnpm test:security
+      - name: Run integration tests with real PostgreSQL and Redis
+        run: pnpm test:integration
+        env:
+          FLOWCHECK_TEST_POSTGRES_ADMIN_URL: postgres://flowcheck:flowcheck@localhost:5432/postgres
+          FLOWCHECK_TEST_REDIS_URL: redis://localhost:6379
+      - run: pnpm test:e2e
+      - name: Validate Docker Compose
+        run: docker compose -f deploy/docker/compose.yaml config --quiet
+        env:
+          POSTGRES_PASSWORD: ci-database-password
+          SESSION_SECRET: ci-session-secret-with-enough-length
+          ENCRYPTION_KEY: ci-encryption-key-with-enough-length
+          WORKER_INTERNAL_TOKEN: ci-worker-token-with-enough-length
+
+  docker:
+    runs-on: ubuntu-latest
+    env:
+      POSTGRES_PASSWORD: ci-database-password
+      SESSION_SECRET: ci-session-secret-with-enough-length
+      ENCRYPTION_KEY: ci-encryption-key-with-enough-length
+      WORKER_INTERNAL_TOKEN: ci-worker-token-with-enough-length
+      APP_URL: http://localhost:8080
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start the complete Docker stack
+        run: |
+          docker compose -f deploy/docker/compose.yaml build
+          docker compose -f deploy/docker/compose.yaml up -d
+          ready=0
+          for attempt in {1..60}; do
+            if curl -fsS http://127.0.0.1:8080/api/health > /tmp/flowcheck-docker-health.json; then
+              ready=1
+              break
+            fi
+            sleep 2
+          done
+          test "$ready" -eq 1
+          cat /tmp/flowcheck-docker-health.json
+          node deploy/docker/smoke.mjs
+      - name: Collect Docker logs and remove the test stack
+        if: always()
+        run: |
+          docker compose -f deploy/docker/compose.yaml logs --no-color || true
+          docker compose -f deploy/docker/compose.yaml down -v || true

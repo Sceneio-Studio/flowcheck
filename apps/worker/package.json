@@ -1,0 +1,30 @@
+{
+  "name": "@flowcheck/worker",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src --max-warnings=0",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "recorder": "tsx src/recorder-standalone.ts"
+  },
+  "dependencies": {
+    "@flowcheck/browser-engine": "workspace:*",
+    "@flowcheck/check-engine": "workspace:*",
+    "@flowcheck/config": "workspace:*",
+    "@flowcheck/database": "workspace:*",
+    "@flowcheck/notifications": "workspace:*",
+    "@flowcheck/queue": "workspace:*",
+    "@flowcheck/shared": "workspace:*",
+    "bullmq": "^6.9.3",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.10",
+    "ioredis": "^6.2.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.0"
+  }
+}

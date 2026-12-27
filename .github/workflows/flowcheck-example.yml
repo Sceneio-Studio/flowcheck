@@ -1,0 +1,19 @@
+name: FlowCheck website check
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  flowcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Use the composite action from this repository so the workflow is
+      # repository-independent after checkout.
+      - uses: ./integrations/github
+        with:
+          api-url: ${{ vars.FLOWCHECK_API_URL }}
+          api-key: ${{ secrets.FLOWCHECK_API_KEY }}
+          org-id: ${{ vars.FLOWCHECK_ORG_ID }}
+          website-id: ${{ vars.FLOWCHECK_WEBSITE_ID }}
+          check-type: http
