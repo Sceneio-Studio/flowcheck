@@ -27,4 +27,4 @@ Screenshots and traces are stored under `ARTIFACT_DIR` and referenced by databas
 
 ## Deployment shape
 
-Compose defines PostgreSQL, Redis, a migration one-shot, API, worker, and nginx/web services. The worker needs Chromium and access to the internal recorder port; the API needs the same worker token and URL. See `docs/SELF_HOSTING.md` for the unverified runtime boundary and operational requirements.
+Compose defines PostgreSQL, Redis, a migration one-shot, API, worker, and nginx/web services. The worker needs Chromium and access to the internal recorder port; the API needs the same worker token and URL. See `docs/SELF_HOSTING.md` for the runtime status and operational requirements.

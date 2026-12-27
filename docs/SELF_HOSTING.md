@@ -26,7 +26,7 @@ To stop and remove a disposable stack and its volumes:
 docker compose --env-file deploy/docker/.env -f deploy/docker/compose.yaml down -v
 ```
 
-**Runtime status in this workspace: BLOCKED.** There is no Docker daemon or `/var/run/docker.sock`; Compose configuration and Dockerfile lint are static checks, not evidence of a running stack.
+**Runtime status:** the Compose stack was built, started, health-checked, and smoke-tested by the GitHub Actions `docker` job on a disposable hosted runner (CI run [52097499764](https://github.com/Sceneio-Studio/flowcheck/actions/runs/52097499764)). This is CI evidence, not a production deployment; backup/restore, Redis authentication/TLS, and hardening remain operator responsibilities.
 
 ## Configuration
 
@@ -40,4 +40,4 @@ Important variables are listed in `.env.example` and `deploy/docker/.env.example
 - Redis authentication and TLS are not enabled by the supplied Compose file; add them for an untrusted network.
 - Review container egress, resource limits, backup retention, and secret rotation before a production release.
 
-Hosted deployment and hosted GitHub Actions have not been performed or verified in this workspace.
+Hosted GitHub Actions CI has passed (see the Actions tab). No hosted deployment has been performed.

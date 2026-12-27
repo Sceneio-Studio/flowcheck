@@ -39,6 +39,6 @@ Without those variables, the real-service files are skipped rather than silently
 
 ## Docker and CI
 
-`deploy/docker` contains the reproducible Docker validation procedure. A local Docker daemon is required for image build, container startup, health checks, and smoke testing. `.github/workflows/ci.yml` contains hosted real-service and Docker jobs, but a hosted result is only a pass after an actual Actions run.
+`deploy/docker` contains the reproducible Docker validation procedure. A local Docker daemon is required for image build, container startup, health checks, and smoke testing. `.github/workflows/ci.yml` runs the real-service test job and the Docker Compose build/start/smoke job on GitHub-hosted runners; the pass/fail evidence is in the repository's Actions tab.
 
 Do not reset existing work, force-push, or overwrite unrelated remote content. Keep secrets and generated artifacts out of commits.

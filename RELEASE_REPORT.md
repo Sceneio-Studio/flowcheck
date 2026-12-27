@@ -1,35 +1,58 @@
 # FlowCheck release report
 
 **Date:** 2026-12-27
-**Source archive:** FlowCheck
-**Base revision:** `a632a37e180189565461b992f45894484d9bd0ec`
-**Destination:** `sceneio-studio/flowcheck` (configured, not pushed)
-**Release decision:** **BLOCKED — not release-ready**
+**Source archive:** FlowCheck (`flowcheck-source-release.zip`, SHA-256 `ba89cb1d21fabbb9b77f14b93e75afb3275bacba5161f56969411223c7ebfd1f`, 151 files)
+**Packaged revision:** `b3fa5e816433b0d0e269be43dbf4ab0072abfafb` (named in `ZIP_CONTENTS.txt` and `RELEASE_NOTES.md`)
+**Base revision named by earlier local validation:** `a632a37e180189565461b992f45894484d9bd0ec`
+**Published repository:** [`Sceneio-Studio/flowcheck`](https://github.com/Sceneio-Studio/flowcheck) (public; owned by the `Sceneio-Studio` user account)
+**Release:** [`v0.1.0-rc.1`](https://github.com/Sceneio-Studio/flowcheck/releases/tag/v0.1.0-rc.1) — prerelease
+**Release decision:** **Prerelease only — NOT production-ready**
 
-This report distinguishes executed local evidence from unavailable hosted or privileged validation. It is not an independent penetration test, security certification, license legal review, or production deployment approval.
+This report separates evidence from the packaging workspace, evidence from hosted GitHub Actions, and work that remains unverified. It is not an independent penetration test, security certification, license legal review, or production deployment approval.
+
+## Revision discrepancy
+
+The supplied ZIP has no `.git` directory. `RELEASE_NOTES.md` and `ZIP_CONTENTS.txt` name packaged revision `b3fa5e8`. The earlier validation documents in the same archive (`PROJECT_STATUS.md`, `RELEASE_REPORT.md`) named base revision `a632a37`. Because the original Git objects were not supplied, this report does not claim the two revisions are identical. The repository history is a clean source import, not the original development history.
+
+## Post-import repository changes
+
+The first commit (`5f5e640`) contains the archive exactly. These later commits are repository-only fixes and documentation updates:
+
+- `c557724` — fixed invalid composite action metadata in `integrations/github/action.yml` (`d inputs:` to `inputs:`); added least-privilege `contents: read` workflow permissions; made the example FlowCheck workflow manual-only so it does not fail on every push without repository variables; added issue templates and a pull request template.
+- `2a591e8` — CI now runs `pnpm build` before `pnpm typecheck` (fresh checkouts resolve workspace types from `dist/*.d.ts`); documented the same order.
+- `8c06ca8` — Prettier formatting of this report (the packaged version failed `pnpm format:check`).
+- `73518cc` — fixed the real-Redis integration test to resolve `tsx` from the `apps/worker` workspace instead of the repository root.
+- Later commits — documentation updated to reflect publication, hosted CI, and Docker CI results.
+
+No security check, test assertion, or workflow security step was removed or weakened.
 
 ## Status summary
 
-| Area                                         | Status                                | Evidence / limitation                                                                                                                                                                                                             |
-| -------------------------------------------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Repository preservation                      | **PASSED**                            | Base backup bundle and tracked archive verified outside the source archive. No reset, force-push, or remote overwrite performed.                                                                                                  |
-| Local unit tests                             | **PASSED**                            | `pnpm test:unit`: 8/8 tests. Log retained outside the source archive.                                                                                                                                                             |
-| SSRF/security tests                          | **PASSED**                            | `pnpm test:security`: 19/19 tests, including special-use IPv6 and real proxy attack cases. Log: `.../security.log`.                                                                                                               |
-| Default integration harness                  | **PASSED**                            | 28 passed, 9 skipped across 9 files; real-service files skip when URLs are absent. Log: `.../integration-default.log`.                                                                                                            |
-| Real PostgreSQL/Redis integration            | **PASSED**                            | 37/37 tests across 9 files on PostgreSQL 17.12 and Redis 8.0.2/BullMQ. Log: `.../integration-real.log`.                                                                                                                           |
-| Playwright E2E                               | **PASSED**                            | 1/1 end-to-end flow, including registration, organizations, websites, checks, journeys/artifacts, schedules, public report UI, logout/login. Log: `.../e2e.log`.                                                                  |
-| Typecheck / lint / formatting                | **PASSED**                            | Recursive typecheck and lint passed with zero warnings; Prettier check passed. Logs: `.../typecheck.log`, `.../lint.log`, `.../format.log`.                                                                                       |
-| Recursive build                              | **PASSED with advisory**              | All workspace builds passed. Vite reports a 550.46 kB main chunk and recommends code splitting; this is an advisory, not a failed build. Log: `.../build.log`.                                                                    |
-| Dependency audit                             | **PASSED**                            | `pnpm audit --prod`: “No known vulnerabilities found.” This is not a complete vulnerability review.                                                                                                                               |
-| Secret/artifact scan                         | **PASSED (scoped)**                   | Redacted high-confidence scan found 0 private-key/AWS/GitHub/Slack token matches and no tracked data/artifact files. Only `.env.example` files were present. This is not a guarantee against all secrets.                         |
-| Dependency license inventory                 | **NOT VERIFIED (full compatibility)** | Installed manifests showed permissive licenses and no copyleft/source-available flags, but some nested manifests were unspecified and no legal review was performed. Apache-2.0 project licensing is not independently certified. |
-| Docker Compose configuration                 | **PASSED (static)**                   | Standalone Compose v5.8.1 `config --quiet` passed. Log: `.../compose-config.log`.                                                                                                                                                 |
-| Dockerfile lint / YAML parsing               | **PASSED (static)**                   | Hadolint 2.17.0 passed; CI, example workflow, and composite action YAML parsed. Logs: `.../hadolint.log`, `.../yaml.log`.                                                                                                         |
-| Docker image build and runtime               | **BLOCKED**                           | No Docker CLI daemon or `/var/run/docker.sock`; no image build, container startup, health check, or smoke test succeeded. Do not retry privileged operations in this sandbox.                                                     |
-| Hosted GitHub Actions                        | **NOT VERIFIED**                      | No hosted run was performed. Workflow syntax is checked locally only; a hosted run URL/result is required before calling Actions passed.                                                                                          |
-| Hosted deployment / Vercel                   | **NOT VERIFIED**                      | No deployment was performed. The enabled Vercel connector does not establish a deployment target or release.                                                                                                                      |
-| Remote publication                           | **NOT PERFORMED (constraint)**        | The user required local-only handling. No push, public release, or deployment occurred.                                                                                                                                           |
-| Independent penetration test / certification | **NOT VERIFIED**                      | Not performed. Critical/high findings were addressed locally, but unresolved production risks remain listed below.                                                                                                                |
+| Area                                         | Status                                | Evidence / limitation                                                                                                                                                                                                                                                                                                                                            |
+| -------------------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Local unit tests                             | **PASSED**                            | `pnpm test:unit`: 8/8 tests in the packaging workspace.                                                                                                                                                                                                                                                                                                          |
+| Local SSRF/security tests                    | **PASSED**                            | `pnpm test:security`: 19/19 tests, including special-use IPv6 and proxy attack cases.                                                                                                                                                                                                                                                                            |
+| Local default integration harness            | **PASSED**                            | 28 passed, 9 skipped across 9 files; real-service files skip when URLs are absent.                                                                                                                                                                                                                                                                               |
+| Local real PostgreSQL/Redis integration      | **PASSED**                            | 37/37 tests across 9 files on PostgreSQL 17.12 and Redis 8.0.2/BullMQ.                                                                                                                                                                                                                                                                                           |
+| Local Playwright E2E                         | **PASSED**                            | 1/1 end-to-end flow, including registration, organizations, websites, checks, journeys/artifacts, schedules, public report UI, logout/login.                                                                                                                                                                                                                     |
+| Local typecheck / lint / formatting          | **PASSED**                            | Recursive typecheck and lint passed with zero warnings; Prettier check passed.                                                                                                                                                                                                                                                                                   |
+| Local recursive build                        | **PASSED with advisory**              | All workspace builds passed. Vite reports a 550.46 kB main chunk and recommends code splitting; advisory only.                                                                                                                                                                                                                                                   |
+| Local dependency audit                       | **PASSED**                            | `pnpm audit --prod`: “No known vulnerabilities found.” Not a complete vulnerability review.                                                                                                                                                                                                                                                                      |
+| Secret/artifact scan                         | **PASSED (scoped)**                   | Publication-time scan of the extracted archive found 0 private-key/AWS/GitHub/Slack/Google token matches, no real `.env` files, and only example/test email addresses. Not a guarantee against all secrets.                                                                                                                                                      |
+| Dependency license inventory                 | **NOT VERIFIED (full compatibility)** | Installed manifests showed permissive licenses and no copyleft/source-available flags, but some nested manifests were unspecified and no legal review was performed.                                                                                                                                                                                             |
+| Docker Compose configuration                 | **PASSED**                            | `docker compose -f deploy/docker/compose.yaml config --quiet` passed locally and in hosted CI.                                                                                                                                                                                                                                                                   |
+| Dockerfile lint / YAML parsing               | **PASSED**                            | Hadolint 2.17.0 passed locally; workflow and action YAML parsed locally and GitHub Actions accepted the CI workflow.                                                                                                                                                                                                                                             |
+| Docker image build and runtime               | **PASSED (hosted CI, disposable)**    | CI run [52097499764](https://github.com/Sceneio-Studio/flowcheck/actions/runs/52097499764), `docker` job: built images, started the full stack, verified `/api/health` with `{"status":"ok","database":"up"}`, ran `deploy/docker/smoke.mjs` (`status: passed`), then removed the stack. This was not a long-running or production deployment.                   |
+| Hosted GitHub Actions                        | **PASSED**                            | CI run [52097499764](https://github.com/Sceneio-Studio/flowcheck/actions/runs/52097499764): `test` and `docker` jobs passed on commit `73518cc`. Earlier failures were fixed: typecheck-before-build ordering, Prettier formatting of this report, and `tsx` resolution in the Redis integration test. Later documentation-only runs also run the same workflow. |
+| Hosted deployment / Vercel                   | **NOT VERIFIED**                      | No deployment was performed.                                                                                                                                                                                                                                                                                                                                     |
+| Remote publication                           | **PERFORMED**                         | Public repository created under `Sceneio-Studio`; source pushed to `main`; release `v0.1.0-rc.1` published as a prerelease with the source ZIP and checksum.                                                                                                                                                                                                     |
+| Private vulnerability reporting              | **ENABLED**                           | GitHub private vulnerability reporting is enabled; see `docs/SECURITY.md`.                                                                                                                                                                                                                                                                                       |
+| Independent penetration test / certification | **NOT VERIFIED**                      | Not performed.                                                                                                                                                                                                                                                                                                                                                   |
+
+## Hosted CI detail (run 52097499764)
+
+- `test` job: `pnpm install --frozen-lockfile`; Playwright Chromium install; `pnpm build`; `pnpm typecheck`; `pnpm lint`; `pnpm format:check`; unit **8/8**; security **19/19**; real PostgreSQL 17 + Redis 8 integration **37/37** across 9 files; Playwright E2E passed; `docker compose config --quiet` passed.
+- `docker` job: `docker compose build`; `docker compose up -d`; `/api/health` returned `{"status":"ok","database":"up"}`; `node deploy/docker/smoke.mjs` returned `status: passed`; stack logs collected and stack removed.
 
 ## Implemented and verified fixes
 
@@ -43,23 +66,12 @@ This report distinguishes executed local evidence from unavailable hosted or pri
 - Replaced hard-coded landing-page metrics with truthful capability descriptions.
 - Added architecture, API, security, self-hosting, development, contribution, conduct, changelog, and this report.
 
-## Evidence files
-
-Final logs and the original recoverable backups are retained outside the source archive.
-
-- External recovery bundle (retained outside the source archive)
-  SHA256 `561cb94e1b61433a60496699620ffe9242c74d25454ee2ffcefbee4d2bcc2aa8`
-- External tracked archive (retained outside the source archive)
-  SHA256 `db60dcd3f3edfec29e77ff373a8520c2f48869c221c6412843260b9b49a520a5`
-
-`git bundle verify` reported a complete history for base revision `a632a37`.
-
 ## Remaining release blockers and required next actions
 
-1. **Docker runtime:** on a Docker-capable host, run the exact commands in `docs/SELF_HOSTING.md`, build/start the stack, inspect health/logs, and run `node deploy/docker/smoke.mjs`. Until then Docker runtime is **BLOCKED**.
-2. **Hosted CI:** configure authentication outside chat, inspect the existing remote history, and run the workflows on a hosted runner. Record the actual run URL and result; do not infer a pass from YAML parsing.
-3. **Production security review:** review Redis authentication/TLS, container egress, resource isolation, secret rotation, backup/restore, TLS termination, and deployment hardening. Perform an independent security assessment if required.
-4. **License review:** resolve unspecified nested dependency manifests and obtain legal/compatibility review before making a broad Apache-2.0 redistribution claim.
-5. **Publication/deployment:** require explicit user confirmation. Do not push, publish, create a public release, or deploy from this local-only session.
+1. **Production security review:** review Redis authentication/TLS, container egress, resource isolation, secret rotation, backup/restore drill, TLS termination, and deployment hardening. Perform an independent security assessment if required.
+2. **License review:** resolve unspecified nested dependency manifests and obtain legal/compatibility review before making a broad Apache-2.0 redistribution claim.
+3. **Hosted deployment:** none exists. Deploy and validate separately if wanted.
+4. **Docker validation scope:** the stack passed a disposable CI run. Long-running operation, upgrades, and backup/restore were not tested.
+5. **Dependabot PR #1:** proposes a major `vitest` upgrade and remains open.
 
-**Bottom line:** substantial local fixes and real-service verification are complete, but the project is not claimed production-ready or released.
+**Bottom line:** the source is published as a validated release candidate. Local and hosted CI evidence cover tests, typecheck, lint, formatting, build, real PostgreSQL/Redis integration, Playwright E2E, and a disposable Docker Compose smoke run. The project is not claimed production-ready.

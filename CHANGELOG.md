@@ -21,7 +21,10 @@
 - Routed CLI and GitHub Action journey runs to the saved-journey endpoint with required journey IDs.
 - Removed implicit recorder-token/localhost fallbacks and documented explicit worker configuration.
 - Added architecture, API, security, self-hosting, development, contribution, conduct, and release-status documentation.
+- Fixed invalid composite action metadata (`inputs:`), added least-privilege workflow permissions, and made the example FlowCheck workflow manual-only.
+- Fixed fresh-checkout CI ordering (build before typecheck) and resolved `tsx` from the worker workspace in the Redis integration test.
+- Added issue templates, a pull request template, and private vulnerability reporting instructions.
 
 ### Verification
 
-Local verification on 2026-12-27: unit 8/8, security 19/19, real-service integration 34/34, Playwright E2E 1/1, recursive typecheck/lint/build and formatting passed, and production dependency audit reported no known vulnerabilities. Docker runtime, hosted Actions, hosted deployment, and independent security certification remain unverified or blocked as detailed in `RELEASE_REPORT.md`.
+Local verification on 2026-12-27: unit 8/8, security 19/19, real-service integration 37/37, Playwright E2E 1/1, recursive build/typecheck/lint and formatting passed, and the production dependency audit reported no known vulnerabilities. Hosted GitHub Actions CI run 52097499764 passed the test job (including real PostgreSQL/Redis integration and E2E) and the Docker Compose build/start/smoke job on a disposable runner. Hosted deployment, a production security review, license review, and independent security certification remain unverified or not performed as detailed in `RELEASE_REPORT.md`.

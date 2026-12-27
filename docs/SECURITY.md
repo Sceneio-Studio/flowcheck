@@ -22,6 +22,10 @@ Session tokens, API keys, share tokens, password hashes, reset tokens, and notif
 
 Never commit `.env`, database dumps, Redis data, browser artifacts, credentials, or generated test output. Use a secret manager and unique values for `SESSION_SECRET`, `ENCRYPTION_KEY`, `WORKER_INTERNAL_TOKEN`, database passwords, and SMTP credentials.
 
+## Reporting a vulnerability
+
+Do not open a public issue for a security problem. Report it privately through [GitHub Security Advisories](https://github.com/Sceneio-Studio/flowcheck/security/advisories/new). Include the affected version or commit, reproduction steps, and impact. Do not include real credentials, tokens, or personal data. Private vulnerability reporting is enabled on this repository.
+
 ## Deployment limitations
 
-Docker image build/startup/smoke and hosted GitHub Actions are not verified in this workspace because no Docker daemon or hosted run is available. Hosted deployment is not performed. Redis authentication/TLS, container egress isolation, backup/restore, and production TLS require deployment-specific review. A complete penetration test and independent security certification have not been performed.
+Hosted GitHub Actions CI passed on a fresh checkout, including the real PostgreSQL/Redis integration suite and a disposable Docker Compose build/start/smoke job (run [52097499764](https://github.com/Sceneio-Studio/flowcheck/actions/runs/52097499764)). No long-running hosted deployment exists, and backup/restore was not exercised. Redis authentication/TLS, container egress isolation, resource limits, backup/restore, and production TLS require deployment-specific review. A complete penetration test and independent security certification have not been performed.

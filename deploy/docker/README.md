@@ -54,5 +54,5 @@ quiesced:
 ```
 
 These commands are operational examples, not a claim that backup/restore has
-been executed in the current sandbox. Test them against a disposable deployment
-before relying on them. Do not commit database dumps, `.env`, or artifact archives.
+been executed. Test them against a disposable deployment before relying on
+them. Do not commit database dumps, `.env`, or artifact archives.

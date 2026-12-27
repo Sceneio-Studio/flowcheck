@@ -1,46 +1,102 @@
-# FlowCheck — Source Release Candidate
+# FlowCheck v0.1.0-rc.1 — Initial Source Release Candidate
 
-**Release status:** FlowCheck — Source Release Candidate. Locally validated. Docker runtime and hosted CI validation remain outstanding.
+**Tag:** `v0.1.0-rc.1`
+**Repository:** [Sceneio-Studio/flowcheck](https://github.com/Sceneio-Studio/flowcheck)
+**Release type:** GitHub prerelease (source release candidate) — **not production-ready**
+**Packaged revision named by the archive:** `b3fa5e816433b0d0e269be43dbf4ab0072abfafb`
+**Archive:** `flowcheck-source-release.zip` · SHA-256 `ba89cb1d21fabbb9b77f14b93e75afb3275bacba5161f56969411223c7ebfd1f`
 
-**Revision:** `b3fa5e816433b0d0e269be43dbf4ab0072abfafb`  
-**Branch:** `main`  
-**Packaged:** 2026-12-27  
-**Archive root:** `flowcheck/`
+FlowCheck has undergone substantial local validation, including real PostgreSQL and Redis integration testing and Playwright E2E testing. Docker runtime validation and hosted CI validation remain outstanding unless independently completed and verified. In this publication, both were completed on GitHub-hosted runners: CI run [52097499764](https://github.com/Sceneio-Studio/flowcheck/actions/runs/52097499764) passed the full test job (including real PostgreSQL 17 and Redis 8 integration tests and Playwright E2E) and the Docker job (Compose build, start, health check, and smoke test on a disposable stack). That hosted run covers a fresh checkout; the original source archive was validated locally.
 
-This is a clean source archive of the committed FlowCheck project. It is not a production-certified release. No push, publication, deployment, or GitHub release was performed.
+## What is in this release
 
-## Package scope
+- Uptime and website checks: HTTP, SSL, links, SEO, and Lighthouse.
+- Persisted Playwright browser journeys with screenshots, logs, and traces.
+- Visual journey recorder with replay.
+- Fastify API with OpenAPI docs at `/docs`, React dashboard, and BullMQ-backed worker.
+- Organizations, roles, organization-scoped API keys, CSRF protection, and SSRF protections.
+- Schedules, email/webhook notifications, reports, and public read-only share links.
+- CLI, GitHub composite action, and example workflow.
+- Docker Compose stack: PostgreSQL, Redis, migrations, API, worker, nginx/web.
+- Tests: unit, security, integration (PostgreSQL/Redis), and Playwright E2E.
+- Documentation: `README.md`, `LICENSE` (Apache-2.0), `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`, `PROJECT_STATUS.md`, `RELEASE_REPORT.md`, and `docs/` (`ARCHITECTURE.md`, `API.md`, `SECURITY.md`, `SELF_HOSTING.md`, `DEVELOPMENT.md`).
 
-- Preserves all 149 tracked files from the revision above, including application source, workspace packages, tests, CLI, API source, database schemas and migrations, GitHub Action source, Docker files, workflows, lockfile, and documentation.
-- Includes `package.json` workspace manifests and `pnpm-lock.yaml`.
-- Includes `deploy/docker/Dockerfile`, `deploy/docker/compose.yaml`, and both Docker environment templates.
-- Includes `.github/workflows/ci.yml`, `.github/workflows/flowcheck-example.yml`, and `integrations/github/`.
-- Includes `README.md`, `LICENSE`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`, `PROJECT_STATUS.md`, `RELEASE_REPORT.md`, and the complete guides under `docs/` (`SECURITY.md`, `SELF_HOSTING.md`, `DEVELOPMENT.md`, `ARCHITECTURE.md`, and `API.md`).
-- Retains safe `.env.example` templates with placeholders only.
-- Excludes Git metadata, dependencies, real environment files, credentials, database/Redis data, build and dependency caches, generated test output, logs, screenshots, videos, traces, and local machine configuration.
+The first repository commit is a clean source import of the supplied archive. The archive contained no `.git` history, so repository history is not the original development history. `ZIP_CONTENTS.txt` names packaged revision `b3fa5e8`; earlier local validation documents named base revision `a632a37`. The relationship between the two cannot be verified without the original Git objects.
 
-The documentation files remain in their existing locations under `docs/`; Docker files remain under `deploy/docker/`. No files were moved or duplicated to create aliases.
+## Installation instructions
 
-## Packaging-only cleanup
+Requirements: Node.js 20+, pnpm 10, PostgreSQL for persistent use, Redis for BullMQ, Chromium for journeys and Lighthouse.
 
-The Git repository and its history were not changed. In the archive copies of `PROJECT_STATUS.md` and `RELEASE_REPORT.md`, local workspace and backup path literals were replaced with archive-neutral wording. The other 147 tracked files are byte-identical to the committed revision. No source code or functionality was changed.
+```bash
+pnpm install --frozen-lockfile
+pnpm --filter @flowcheck/web exec playwright install --with-deps chromium
+pnpm --filter @flowcheck/database db:migrate
+pnpm build
+pnpm dev
+```
 
-## Inspection and verification
+Or verify a checkout:
 
-- Inspected 149 tracked files and found 0 untracked non-ignored files. Ignored dependencies, builds, TypeScript build-info files, and Playwright test-results markers were not included.
-- Required source, documentation, Docker, CI, migration, test, CLI, and environment-example files are present.
-- Frozen offline lockfile consistency check passed across all 12 workspace projects with pnpm 10.34.10:
-  `pnpm install --frozen-lockfile --lockfile-only --offline --ignore-scripts`.
-- Scanned tracked content for private keys and common AWS, GitHub, Slack, and Google credential formats. No high-confidence real credentials were found. Credential-like values are placeholders, disposable test fixtures, local defaults, or variable interpolations. Email addresses are example/test addresses.
-- Final archive checks cover ZIP integrity, successful extraction, required-file presence, excluded-artifact absence, source-file comparison, contents manifest consistency, and SHA256 verification.
+```bash
+pnpm build
+pnpm typecheck
+pnpm lint
+pnpm format:check
+pnpm test:unit
+pnpm test:security
+pnpm test:integration
+pnpm test:e2e
+```
 
-## Recorded local validation at this revision
+See `README.md`, `docs/DEVELOPMENT.md`, and `.env.example` for configuration and real PostgreSQL/Redis test setup.
 
-- Unit tests: **8/8 passed**.
-- Security/SSRF tests: **19/19 passed**.
-- Default integration suite: **28 passed, 9 skipped** across 9 files.
-- Real PostgreSQL/Redis integration: **37/37 passed** across 9 files.
-- Playwright E2E: **1/1 passed**, including the public shared-report route.
-- Recursive typecheck, lint, formatting, build, and production dependency audit passed. The build retains Vite's large-chunk advisory.
+## Docker instructions
 
-These are local validation results, not evidence of a Docker runtime or hosted CI pass. Docker runtime and hosted GitHub Actions validation remain outstanding. See `RELEASE_REPORT.md` and `PROJECT_STATUS.md` for the detailed limitations.
+```bash
+cp deploy/docker/.env.example deploy/docker/.env
+# Replace every placeholder secret in deploy/docker/.env
+docker compose --env-file deploy/docker/.env -f deploy/docker/compose.yaml build
+docker compose --env-file deploy/docker/.env -f deploy/docker/compose.yaml up -d
+node deploy/docker/smoke.mjs
+```
+
+The web application listens on `http://localhost:8080` by default. Stop and remove the disposable stack with `docker compose --env-file deploy/docker/.env -f deploy/docker/compose.yaml down -v`. See `deploy/docker/README.md` and `docs/SELF_HOSTING.md`.
+
+## Verification summary
+
+| Check                                                 | Result                                                                                                                 |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Local unit tests                                      | 8/8 passed                                                                                                             |
+| Local security/SSRF tests                             | 19/19 passed                                                                                                           |
+| Local default integration suite                       | 28 passed, 9 skipped                                                                                                   |
+| Local real PostgreSQL 17.12 / Redis 8.0.2 integration | 37/37 passed                                                                                                           |
+| Local Playwright E2E                                  | 1/1 passed                                                                                                             |
+| Local typecheck, lint, format, build                  | Passed (Vite large-chunk advisory remains)                                                                             |
+| Hosted CI run 52097499764, `test` job                 | Passed: build, typecheck, lint, format, unit 8/8, security 19/19, real PG/Redis integration 37/37, E2E, Compose config |
+| Hosted CI run 52097499764, `docker` job               | Passed: Compose build, start, health check, smoke test; disposable stack removed                                       |
+
+## Known limitations
+
+- **Not production-ready.** Use for evaluation and self-hosted trials only.
+- No production security review, hardening, or independent penetration test.
+- No independent certification, and no completed dependency license/legal review.
+- No hosted deployment or public demo instance.
+- Docker was validated by a disposable CI stack. Long-running operation, upgrades, and backup/restore drills were not exercised.
+- Redis authentication/TLS and container egress limits are not configured by the supplied Compose file.
+- The web build reports a Vite large-chunk advisory (550.46 kB main chunk).
+- Dependabot PR #1 (major `vitest` upgrade) is open and not merged.
+
+## Security reporting
+
+Do not open a public issue for a vulnerability. Report it privately through [GitHub Security Advisories](https://github.com/Sceneio-Studio/flowcheck/security/advisories/new). Include steps to reproduce, affected version or commit, and impact. Do not include real credentials or personal data. See `docs/SECURITY.md`.
+
+## Source archive verification
+
+Verify the downloaded `flowcheck-source-release.zip` with the attached `flowcheck-source-release.zip.sha256`:
+
+```bash
+shasum -a 256 -c flowcheck-source-release.zip.sha256
+# or: sha256sum -c flowcheck-source-release.zip.sha256
+```
+
+Expected SHA-256: `ba89cb1d21fabbb9b77f14b93e75afb3275bacba5161f56969411223c7ebfd1f`.
