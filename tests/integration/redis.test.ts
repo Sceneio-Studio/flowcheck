@@ -53,7 +53,8 @@ async function waitFor<T>(
 }
 
 async function startWorker(): Promise<void> {
-  const tsx = path.resolve("node_modules/.bin/tsx");
+  // tsx is a devDependency of the worker workspace, not the repository root.
+  const tsx = path.resolve("apps/worker/node_modules/.bin/tsx");
   const workerEntry = path.resolve("apps/worker/src/index.ts");
   const child = spawn(tsx, [workerEntry], {
     env: {
