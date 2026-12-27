@@ -4,7 +4,7 @@ Thank you for contributing to FlowCheck.
 
 ## Before you start
 
-Preserve existing work and unrelated remote history. Do not reset, force-push, delete useful commits, or overwrite another contributor's changes. Keep local-only work local unless the maintainer explicitly requests publication.
+Preserve existing work and unrelated remote history. Do not reset, force-push, delete useful commits, or overwrite another contributor's changes. Keep local-only work local unless the maintainer explicitly requests publication. Use only websites you own or have written permission to test. Read [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md) before claiming a capability is complete.
 
 ## Development workflow
 
@@ -15,6 +15,7 @@ Preserve existing work and unrelated remote history. Do not reset, force-push, d
 5. For database/queue changes, run the real PostgreSQL/Redis integration suite against disposable services.
 6. For browser changes, run real Playwright integration and E2E tests.
 7. Record any unavailable runtime or hosted validation honestly; do not label it passed.
+8. For a full clean setup, follow [`docs/INSTALL_CHECKLIST.md`](docs/INSTALL_CHECKLIST.md) and report results with [`docs/BETA_TESTING.md`](docs/BETA_TESTING.md).
 
 ## Security and privacy
 

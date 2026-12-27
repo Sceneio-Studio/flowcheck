@@ -7,6 +7,14 @@ body:
       value: |
         Do not paste API keys, session tokens, share tokens, `.env` contents or other secrets.
         Report security vulnerabilities privately as described in docs/SECURITY.md.
+        Only report defects observed against websites you own or have written permission to test.
+  - type: checkboxes
+    id: authorization
+    attributes:
+      label: Test authorization and privacy
+      options:
+        - label: I only tested websites I own or have written permission to test, and I removed secrets and personal data from this report.
+          required: true
   - type: textarea
     id: what-happened
     attributes:

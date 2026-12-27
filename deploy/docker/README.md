@@ -14,7 +14,10 @@ FLOWCHECK_SMOKE_URL=http://127.0.0.1:8080 node smoke.mjs
 
 From the repository root, use the paths shown in the main README instead. The
 web application is available on port `8080`; API and recorder ports are internal
-to the Compose network.
+to the Compose network. The smoke test checks the web page, database health,
+registration, organization creation, and website persistence only; it does not
+run checks or browser journeys inside the containers. Use only websites you own
+or are authorized to test.
 
 ## Persistent data
 

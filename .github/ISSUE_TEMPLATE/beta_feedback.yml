@@ -1,0 +1,99 @@
+name: Beta feedback
+description: Share structured feedback from a FlowCheck release-candidate test.
+title: "[Beta] "
+labels: ["beta-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing FlowCheck. This is a source release candidate, not production-ready software.
+        Only test websites you own or have written permission to test. Do not include API keys, session tokens, share tokens, `.env` contents, personal data, or private URLs.
+        Report security problems privately as described in `docs/SECURITY.md`. See `docs/BETA_TESTING.md` and `docs/KNOWN_LIMITATIONS.md` first.
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I only tested websites I own or have written permission to test.
+          required: true
+        - label: I removed secrets, tokens, personal data, and private URLs from this report.
+          required: true
+  - type: input
+    id: version
+    attributes:
+      label: FlowCheck version or commit
+      placeholder: v0.1.0-rc.1 / short commit hash
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, architecture, Node.js, pnpm, and browser versions.
+      placeholder: macOS 26 arm64, Node 26.15.0, pnpm 10.34.10, Chromium 161
+    validations:
+      required: true
+  - type: dropdown
+    id: run-mode
+    attributes:
+      label: How did you run FlowCheck?
+      options:
+        - Local source (pnpm dev)
+        - Docker Compose
+        - Both
+        - Other (describe below)
+    validations:
+      required: true
+  - type: input
+    id: first-scan
+    attributes:
+      label: Time to first successful scan
+      placeholder: About 15 minutes / did not reach
+  - type: checkboxes
+    id: areas
+    attributes:
+      label: What did you test?
+      options:
+        - label: Fresh source install
+        - label: Docker Compose quick start
+        - label: Website scans (HTTP, SSL, SEO, links, Lighthouse)
+        - label: Browser journey and artifacts (screenshot, trace)
+        - label: Visual recorder
+        - label: Reports and public share link
+        - label: CLI
+        - label: GitHub Action
+        - label: Documentation
+  - type: textarea
+    id: worked
+    attributes:
+      label: What worked well
+      description: Describe the parts that were clear or useful.
+    validations:
+      required: true
+  - type: textarea
+    id: confusing
+    attributes:
+      label: What was confusing, missing, or blocked you
+      description: Include commands, UI labels, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: docs
+    attributes:
+      label: Documentation mismatches
+      description: Name the file or section and what differed from your result.
+  - type: dropdown
+    id: retest
+    attributes:
+      label: Would you retest a later candidate or use FlowCheck again?
+      options:
+        - "Yes"
+        - "Maybe"
+        - "No"
+    validations:
+      required: true
+  - type: textarea
+    id: other
+    attributes:
+      label: Other comments
+      description: Links to bug reports, feature ideas, or additional context.
