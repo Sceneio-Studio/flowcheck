@@ -1,6 +1,6 @@
 name: FlowCheck
 description: Run a FlowCheck website check from GitHub Actions
-d inputs:
+inputs:
   api-url:
     description: FlowCheck API base URL
     required: true

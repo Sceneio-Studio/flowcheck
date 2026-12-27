@@ -1,8 +1,14 @@
 name: FlowCheck website check
+# Example workflow only. It needs repository variables (FLOWCHECK_API_URL,
+# FLOWCHECK_ORG_ID, FLOWCHECK_WEBSITE_ID) and the FLOWCHECK_API_KEY secret,
+# so it is manual-only until you configure those values. Add your own
+# push/pull_request triggers after configuration.
 on:
-  push:
-  pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   flowcheck:
     runs-on: ubuntu-latest
