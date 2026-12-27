@@ -20,11 +20,7 @@ export function JourneysPage() {
         version: 1,
         steps: [
           { action: "goto", url: "https://example.com" },
-          {
-            action: "assertText",
-            locator: { strategy: "role", role: "heading", name: "Welcome" },
-            contains: "Welcome",
-          },
+          { action: "screenshot", name: "homepage" },
         ],
       },
       null,
