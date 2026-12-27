@@ -13,7 +13,7 @@ jobs:
   flowcheck:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # Use the composite action from this repository so the workflow is
       # repository-independent after checkout.
       - uses: ./integrations/github
