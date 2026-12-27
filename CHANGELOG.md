@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## v0.1.1-rc.1 — 2026-12-27
+
+Maintenance and onboarding release candidate. All entries below apply to this release and are not in the unchanged `v0.1.0-rc.1` tag.
 
 ### Post-release adoption and onboarding (2026-12-27)
 

@@ -1,6 +1,6 @@
 # Beta testing guide
 
-Thank you for testing FlowCheck `v0.1.0-rc.1`. This is a **source release candidate, not production-ready software**. The goal of this beta is to find installation problems, documentation gaps, and confusing workflows before a later release.
+Thank you for testing FlowCheck `v0.1.1-rc.1`. This is a **source release candidate, not production-ready software**. The goal of this beta is to find installation problems, documentation gaps, and confusing workflows before a later release.
 
 ## Ground rules
 
@@ -31,7 +31,7 @@ Do not spend time reporting items already listed in [`KNOWN_LIMITATIONS.md`](KNO
 - Use the **bug report issue form** (`.github/ISSUE_TEMPLATE/bug_report.yml`) for a reproducible defect.
 - Report security problems privately through GitHub Security Advisories.
 
-Always include the exact version or commit (`git rev-parse --short HEAD` or `v0.1.0-rc.1`), operating system, Node.js and pnpm versions, and how you ran FlowCheck (source or Compose).
+Always include the exact version or commit (`git rev-parse --short HEAD` or `v0.1.1-rc.1`), operating system, Node.js and pnpm versions, and how you ran FlowCheck (source or Compose).
 
 ## Feedback template
 

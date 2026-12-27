@@ -4,7 +4,7 @@
 
 FlowCheck is an open-source website assurance platform for uptime monitoring, website scanning, browser journey testing, automation, and reporting. It is self-hostable with Docker and built by [Sceneio Studio](https://github.com/Sceneio-Studio).
 
-- **Current release:** [`v0.1.0-rc.1`](https://github.com/Sceneio-Studio/flowcheck/releases/tag/v0.1.0-rc.1) (release candidate, **not production-ready**)
+- **Current release:** [`v0.1.1-rc.1`](https://github.com/Sceneio-Studio/flowcheck/releases/tag/v0.1.1-rc.1) (maintenance release candidate, **not production-ready**; [`v0.1.0-rc.1`](https://github.com/Sceneio-Studio/flowcheck/releases/tag/v0.1.0-rc.1) is unchanged)
 - **License:** Apache-2.0 (dependency compatibility review is still open; see [Current release status](#current-release-status))
 - **Beta testers:** start with [`docs/BETA_TESTING.md`](docs/BETA_TESTING.md) and [`docs/INSTALL_CHECKLIST.md`](docs/INSTALL_CHECKLIST.md)
 
@@ -350,7 +350,7 @@ The composite action is in [`integrations/github`](integrations/github). It subm
     config: "{}"
 ```
 
-For a journey check, set `check-type: journey` and provide the `journey-id` input; the action calls the saved-journey endpoint. From another repository, use `Sceneio-Studio/flowcheck/integrations/github@v0.1.0-rc.1` (or a full commit SHA) as the `uses` value. The example workflow is [`.github/workflows/flowcheck-example.yml`](.github/workflows/flowcheck-example.yml); it is manual-only until you configure the repository variables and the `FLOWCHECK_API_KEY` secret.
+For a journey check, set `check-type: journey` and provide the `journey-id` input; the action calls the saved-journey endpoint. From another repository, use `Sceneio-Studio/flowcheck/integrations/github@v0.1.1-rc.1` (or a full commit SHA) as the `uses` value. The example workflow is [`.github/workflows/flowcheck-example.yml`](.github/workflows/flowcheck-example.yml); it is manual-only until you configure the repository variables and the `FLOWCHECK_API_KEY` secret.
 
 ## Security model and limitations
 
@@ -381,7 +381,7 @@ Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CODE_OF_CONDUCT.md`](CODE_OF_CON
 
 ## Current release status
 
-`v0.1.0-rc.1` is a **prerelease** and a source release candidate. FlowCheck has undergone substantial local validation, including real PostgreSQL and Redis integration testing and Playwright E2E testing. Hosted GitHub Actions CI passed on a fresh checkout, including the real PostgreSQL/Redis integration suite and the Docker Compose build/start/smoke job on a disposable hosted runner. See the [Actions tab](https://github.com/Sceneio-Studio/flowcheck/actions) for run results.
+`v0.1.1-rc.1` is a **prerelease** and a source release candidate. It is a maintenance update to `v0.1.0-rc.1` with onboarding fixes, documentation and screenshots, updated CI action runtimes, and a Vitest 4.1.12 security upgrade. FlowCheck has undergone substantial local validation, including real PostgreSQL and Redis integration testing and Playwright E2E testing. Hosted GitHub Actions CI passed on a fresh checkout, including the real PostgreSQL/Redis integration suite and the Docker Compose build/start/smoke job on a disposable hosted runner. See the [Actions tab](https://github.com/Sceneio-Studio/flowcheck/actions) for run results and [`RELEASE_NOTES.md`](RELEASE_NOTES.md) for this release.
 
 Post-release onboarding pass (2026-12-27): a clean clone was installed and run from source on macOS arm64 with Node.js 26.15.0, pnpm 10.34.10, PostgreSQL 17.11, and Redis 8.8.6. Migrations applied twice; API, web, `/docs`, and recorder health endpoints responded; all five check types passed against Sceneio Studio's own test site; a five-step browser journey passed and produced a screenshot and trace; reports, a public share link, and CLI commands worked. That pass found and fixed onboarding defects in the `.env` template and docs, the journey editor template, the dev bind address, and primary link-button styling. Hosted CI for this update passed in run [52106616429](https://github.com/Sceneio-Studio/flowcheck/actions/runs/52106616429). Details are in [`PROJECT_STATUS.md`](PROJECT_STATUS.md).
 

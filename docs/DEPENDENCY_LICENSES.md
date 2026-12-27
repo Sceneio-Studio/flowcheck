@@ -1,6 +1,6 @@
 # Dependency license inventory
 
-This inventory lists the production dependency tree reported by `pnpm licenses list --prod --json` on a fresh checkout of the public repository. It was generated on 2026-12-27 with pnpm 10.34.10 against the committed `pnpm-lock.yaml` (release `v0.1.0-rc.1` plus post-release documentation changes that do not change production dependencies).
+This inventory lists the production dependency tree reported by `pnpm licenses list --prod --json` on a fresh checkout of the public repository. It was generated on 2026-12-27 with pnpm 10.34.10 against the committed `pnpm-lock.yaml` (production dependency set unchanged from `v0.1.0-rc.1`; the `v0.1.1-rc.1` changes touch development tooling and documentation only).
 
 It is a factual inventory for review, not legal advice or a completed license compatibility opinion. FlowCheck itself is licensed under Apache-2.0. Review the full license texts in each package and the obligations of each license before redistribution or commercial operation.
 

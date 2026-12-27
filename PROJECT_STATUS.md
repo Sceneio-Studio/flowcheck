@@ -6,7 +6,7 @@
 **Creator:** Sceneio Studio
 **License:** Apache-2.0 (dependency/legal compatibility review remains open; inventory in [`docs/DEPENDENCY_LICENSES.md`](docs/DEPENDENCY_LICENSES.md))
 **Repository:** [Sceneio-Studio/flowcheck](https://github.com/Sceneio-Studio/flowcheck) (public)
-**Release:** [`v0.1.0-rc.1`](https://github.com/Sceneio-Studio/flowcheck/releases/tag/v0.1.0-rc.1) (prerelease, source release candidate)
+**Release:** [`v0.1.1-rc.1`](https://github.com/Sceneio-Studio/flowcheck/releases/tag/v0.1.1-rc.1) (prerelease, maintenance source release candidate; [`v0.1.0-rc.1`](https://github.com/Sceneio-Studio/flowcheck/releases/tag/v0.1.0-rc.1) is unchanged)
 **Packaged revision named by the archive:** `b3fa5e816433b0d0e269be43dbf4ab0072abfafb` (unverified; see [`docs/PROVENANCE.md`](docs/PROVENANCE.md))
 **Base revision named by earlier local validation:** `a632a37e180189565461b992f45894484d9bd0ec` (unverified; see [`docs/PROVENANCE.md`](docs/PROVENANCE.md))
 
@@ -87,7 +87,7 @@ A clean clone of the public repository was installed and operated from source wi
 - **Stale journey template:** the editor's default definition asserted a `Welcome` heading that no longer exists on `example.com`. It now uses a minimal `goto` + `screenshot` template, and tutorials tell users to replace it with their own authorized URL.
 - **Dev server exposed on all interfaces:** the Vite dev and preview scripts used `0.0.0.0`. Vite dev and `.env.example` now use `127.0.0.1`; container use still sets `0.0.0.0` explicitly.
 - **Docs assumed services that were not stated:** README and DEVELOPMENT now state that the app needs running PostgreSQL 17 and Redis 8, explain `pnpm@10.34.10` pinning, and warn that integration tests need a separate disposable Redis (reusing the dev Redis makes tests time out with jobs stuck in `queued`; this was observed during verification and fixed by isolating Redis).
-- **GitHub Actions Node.js 20 deprecation:** workflows updated to `actions/checkout@v7`, `actions/setup-node@v7`, and `pnpm/action-setup@v6` (all use Node.js 24 runtimes). Locally validated only; hosted CI re-run required after push.
+- **GitHub Actions Node.js 20 deprecation:** workflows updated to `actions/checkout@v7`, `actions/setup-node@v7`, and `pnpm/action-setup@v6` (all use Node.js 24 runtimes). Hosted CI run 52106616429 confirmed the updated actions pass.
 - **Documentation gaps:** added genuine screenshots, installation and configuration fixes, first scan and first journey tutorials, beta guide, install checklist, known-limitations list, provenance note, dependency license inventory, feedback issue form, and bug-report authorization checkbox.
 
 ## Dependabot and action housekeeping
@@ -121,6 +121,6 @@ The full list is in [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md). Su
 5. **Provenance discrepancy — UNRESOLVED.** See [`docs/PROVENANCE.md`](docs/PROVENANCE.md).
 6. **UI and trace gaps remain:** execution detail labels screenshots "Failure evidence" for passed runs and shows icon cards instead of inline thumbnails; traces lack DOM snapshots; dashboard journey count shows `—`; large JS chunk advisory.
 7. **Dependency updates:** PR #1 is closed (superseded); the `deps/vitest-4.1.12` change (commit `a4ae4d9`) is merged into `main` and passed hosted CI run `52109023245`. A dev-only `esbuild <=0.24.2` advisory via `drizzle-kit` remains in `pnpm audit` (fixed versions unknown at this time).
-8. **Post-release changes on `main`: pushed and hosted-CI verified (`52106616429`, `52108945096`, `52109023245`).** Still need a release tag or future release; `v0.1.0-rc.1` is unchanged.
+8. **Release candidate `v0.1.1-rc.1` prepared from the current `main`.** Post-release changes on `main` are pushed and hosted-CI verified (`52106616429`, `52108945096`, `52109023245`, `52109637589`). `v0.1.0-rc.1` and its assets are unchanged.
 
 **Not production-ready.** See [`RELEASE_REPORT.md`](RELEASE_REPORT.md) for the publication report, [`docs/SELF_HOSTING.md`](docs/SELF_HOSTING.md) for deployment steps, and [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md) for the current gap list.

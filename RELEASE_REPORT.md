@@ -80,7 +80,7 @@ No security check, test assertion, or workflow security step was removed or weak
 
 ## Post-release addendum — 2026-12-27
 
-This addendum was added after publication. It does not change the release tag, the release assets, or the original report above.
+This addendum was added after publication of `v0.1.0-rc.1`. It does not change the `v0.1.0-rc.1` tag, its release assets, or the original report above. The post-release changes listed here are included in `v0.1.1-rc.1`; see [`RELEASE_NOTES.md`](RELEASE_NOTES.md).
 
 - **Revision provenance:** GitHub API lookups for `b3fa5e816433b0d0e269be43dbf4ab0072abfafb` and `a632a37e180189565461b992f45894484d9bd0ec` in the public repository returned HTTP 422 (`No commit found for SHA`). The ZIP has no Git metadata. The discrepancy remains unresolved; verified anchors and evidence are in [`docs/PROVENANCE.md`](docs/PROVENANCE.md).
 - **Fresh-install verification:** a clean clone was installed and run from source on macOS arm64 with Node.js 26.15.0, pnpm 10.34.10, PostgreSQL 17.11, and Redis 8.8.6. Migrations applied twice; health endpoints passed; all five check types passed on Sceneio Studio's own site; a five-step Playwright journey passed with a PNG screenshot and trace ZIP; reports/share link and CLI commands passed. Local Docker was unavailable. Full results are in [`PROJECT_STATUS.md`](PROJECT_STATUS.md).

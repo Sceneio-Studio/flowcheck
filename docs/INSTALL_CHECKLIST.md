@@ -24,7 +24,7 @@ Use this checklist for a clean source installation of the current `main` tree or
   git clone https://github.com/Sceneio-Studio/flowcheck.git
   cd flowcheck
   ```
-- [ ] Run from the current `main` or check out the tag you intend to test (`git checkout v0.1.0-rc.1`). Record the commit with `git rev-parse --short HEAD`.
+- [ ] Run from the current `main` or check out the tag you intend to test (`git checkout v0.1.1-rc.1`). Record the commit with `git rev-parse --short HEAD`.
 - [ ] Confirm the working tree is clean (`git status`).
 
 ## 3. Install dependencies and Chromium
@@ -169,14 +169,14 @@ In a second terminal:
 
 ## Troubleshooting
 
-| Symptom                                                           | Cause and fix                                                                                                          |
-| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `This project requires pnpm 10.34.10 ... has not been installed`  | Install the pinned pnpm (`npm install -g pnpm@10.34.10`) or use `npx pnpm@10.34.10`.                                   |
-| `set -a; . ./.env` fails on `SMTP_FROM` in the `v0.1.0-rc.1` tag  | The tag had an unquoted `<...>` value. Quote it (`SMTP_FROM="FlowCheck <noreply@example.com>"`) or use current `main`. |
-| Migrations connect to the wrong database                          | The variable was not exported. Run `set -a; . ./.env; set +a` in the same shell.                                       |
-| `postmaster became multithreaded during startup` on macOS         | Start PostgreSQL with a valid locale, for example `LC_ALL=en_US.UTF-8 pg_ctl ... start`.                               |
-| Redis integration tests time out with jobs stuck in `queued`      | The test Redis is shared with a running dev worker. Use a dedicated disposable Redis instance for tests.               |
-| Browser journey or scan fails on `example.com`                    | `example.com` is an IANA documentation domain and now discourages monitoring use. Use a site you own.                  |
-| `401` appears in the browser console on the login page            | The app checks for an existing session. This unauthenticated response is expected before sign-in.                      |
-| "Add website" button is a blank dark box on the `v0.1.0-rc.1` tag | Known CSS bug fixed on `main` (unlayered `a` color rule). Use current `main` or inspect the button by keyboard label.  |
-| Lighthouse or journey cannot find Chromium                        | Run `pnpm --filter @flowcheck/web exec playwright install chromium` or set `CHROMIUM_EXECUTABLE_PATH`.                 |
+| Symptom                                                           | Cause and fix                                                                                                                                        |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `This project requires pnpm 10.34.10 ... has not been installed`  | Install the pinned pnpm (`npm install -g pnpm@10.34.10`) or use `npx pnpm@10.34.10`.                                                                 |
+| `set -a; . ./.env` fails on `SMTP_FROM` in the `v0.1.0-rc.1` tag  | The `v0.1.0-rc.1` tag had an unquoted `<...>` value. Quote it (`SMTP_FROM="FlowCheck <noreply@example.com>"`) or use `v0.1.1-rc.1` / current `main`. |
+| Migrations connect to the wrong database                          | The variable was not exported. Run `set -a; . ./.env; set +a` in the same shell.                                                                     |
+| `postmaster became multithreaded during startup` on macOS         | Start PostgreSQL with a valid locale, for example `LC_ALL=en_US.UTF-8 pg_ctl ... start`.                                                             |
+| Redis integration tests time out with jobs stuck in `queued`      | The test Redis is shared with a running dev worker. Use a dedicated disposable Redis instance for tests.                                             |
+| Browser journey or scan fails on `example.com`                    | `example.com` is an IANA documentation domain and now discourages monitoring use. Use a site you own.                                                |
+| `401` appears in the browser console on the login page            | The app checks for an existing session. This unauthenticated response is expected before sign-in.                                                    |
+| "Add website" button is a blank dark box on the `v0.1.0-rc.1` tag | Known CSS bug in `v0.1.0-rc.1`, fixed in `v0.1.1-rc.1` (unlayered `a` color rule). Use `v0.1.1-rc.1` or current `main`.                              |
+| Lighthouse or journey cannot find Chromium                        | Run `pnpm --filter @flowcheck/web exec playwright install chromium` or set `CHROMIUM_EXECUTABLE_PATH`.                                               |

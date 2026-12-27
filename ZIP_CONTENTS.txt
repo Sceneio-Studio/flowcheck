@@ -1,12 +1,17 @@
 FlowCheck source release contents
-Revision: b3fa5e816433b0d0e269be43dbf4ab0072abfafb
+Release: v0.1.1-rc.1
 Branch: main
 Archive root: flowcheck/
-File count: 151
+File count: 171
 Paths are relative to the ZIP; this manifest includes itself.
 
 flowcheck/.dockerignore
 flowcheck/.env.example
+flowcheck/.github/ISSUE_TEMPLATE/beta_feedback.yml
+flowcheck/.github/ISSUE_TEMPLATE/bug_report.yml
+flowcheck/.github/ISSUE_TEMPLATE/config.yml
+flowcheck/.github/ISSUE_TEMPLATE/feature_request.yml
+flowcheck/.github/pull_request_template.md
 flowcheck/.github/workflows/ci.yml
 flowcheck/.github/workflows/flowcheck-example.yml
 flowcheck/.gitignore
@@ -86,9 +91,24 @@ flowcheck/deploy/docker/nginx.conf
 flowcheck/deploy/docker/smoke.mjs
 flowcheck/docs/API.md
 flowcheck/docs/ARCHITECTURE.md
+flowcheck/docs/BETA_TESTING.md
+flowcheck/docs/DEPENDENCY_LICENSES.md
 flowcheck/docs/DEVELOPMENT.md
+flowcheck/docs/INSTALL_CHECKLIST.md
+flowcheck/docs/KNOWN_LIMITATIONS.md
+flowcheck/docs/PROVENANCE.md
 flowcheck/docs/SECURITY.md
 flowcheck/docs/SELF_HOSTING.md
+flowcheck/docs/screenshots/dashboard.png
+flowcheck/docs/screenshots/executions.png
+flowcheck/docs/screenshots/journey-editor.png
+flowcheck/docs/screenshots/journey-execution.png
+flowcheck/docs/screenshots/journey-screenshot.png
+flowcheck/docs/screenshots/reports.png
+flowcheck/docs/screenshots/scan-results.png
+flowcheck/docs/screenshots/shared-report.png
+flowcheck/docs/screenshots/website-detail.png
+flowcheck/docs/screenshots/websites.png
 flowcheck/eslint.config.js
 flowcheck/integrations/github/action.yml
 flowcheck/integrations/github/run.mjs
